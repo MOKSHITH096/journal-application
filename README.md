@@ -1,47 +1,48 @@
 # 📖 Journal Application
 
-A secure **RESTful Journal Management API** built using **Spring Boot** and **MongoDB Atlas**. The application enables users to securely create and manage personal journal entries while implementing **authentication**, **authorization**, and **role-based access control** using **Spring Security Basic Authentication**.
-
-This project demonstrates backend development concepts including REST APIs, Spring Security, MongoDB integration, layered architecture, and unit testing.
+A secure **RESTful Journal Management API** built using **Spring Boot** and **MongoDB Atlas**. The application implements **JWT Authentication**, **Spring Security**, and **Role-Based Access Control (RBAC)** to provide secure access to journal management features. It also integrates **Redis Caching**, **Weather API**, **Email Notifications**, and **Scheduled Tasks**, showcasing modern backend development practices.
 
 ---
 
-## 🚀 Features
+# 🚀 Features
 
-### User Features
+## 👤 User Features
 
 * User Registration
-* Secure Login using Spring Security Basic Authentication
+* Secure Login using JWT Authentication
 * Create Journal Entries
 * View Personal Journal Entries
 * Update Existing Journal Entries
 * Delete Journal Entries
 * Users can access only their own journal entries
 
-### Admin Features
+## 👨‍💼 Admin Features
 
 * View All Users
 * Delete Users
 * View All Journal Entries
 * Role-Based Access Control (`ROLE_USER`, `ROLE_ADMIN`)
 
-### Security
+## 🔐 Security
 
-* Spring Security Basic Authentication
+* JWT Authentication
+* Spring Security
 * Authentication & Authorization
+* Role-Based Access Control (RBAC)
+* Custom JWT Filter
 * Protected REST APIs
-* User-specific resource access
+* Secure Password Encryption
 
-### Database
+## ☁️ Database
 
 * MongoDB Atlas Cloud Database
-* Spring Data MongoDB
+* Spring Data MongoDB Integration
 
-### Additional Features
+## ⚡ Additional Features
 
-* Weather API Integration
 * Redis Caching
-* Email Service
+* Weather API Integration
+* Email Notifications
 * Scheduled Tasks
 * Unit Testing with JUnit
 
@@ -49,39 +50,43 @@ This project demonstrates backend development concepts including REST APIs, Spri
 
 # 🛠️ Tech Stack
 
-| Technology          | Purpose                        |
-| ------------------- | ------------------------------ |
-| Java 17             | Programming Language           |
-| Spring Boot 2.7.18  | Backend Framework              |
-| Spring Security     | Authentication & Authorization |
-| MongoDB Atlas       | Cloud Database                 |
-| Spring Data MongoDB | Database Access                |
-| Redis               | Caching                        |
-| Maven               | Build Tool                     |
-| Lombok              | Boilerplate Reduction          |
-| JUnit 5             | Unit Testing                   |
+| Technology          | Purpose                    |
+| ------------------- | -------------------------- |
+| Java 17             | Programming Language       |
+| Spring Boot 2.7.18  | Backend Framework          |
+| Spring Security     | Security Framework         |
+| JWT                 | Authentication             |
+| MongoDB Atlas       | Cloud Database             |
+| Spring Data MongoDB | Database Access            |
+| Redis               | Caching                    |
+| Maven               | Build Automation           |
+| Lombok              | Boilerplate Code Reduction |
+| JUnit 5             | Unit Testing               |
 
 ---
 
-# 🏗️ Architecture
+# 🏗️ Project Architecture
 
-```
-Client
-   │
-   ▼
-Spring Security
-   │
-   ▼
-Controllers
-   │
-   ▼
-Services
-   │
-   ▼
-Repositories
-   │
-   ▼
-MongoDB Atlas
+```text
+                 Client
+                    │
+                    ▼
+            JWT Authentication
+                    │
+                    ▼
+          Spring Security Filter
+                    │
+                    ▼
+              REST Controllers
+                    │
+                    ▼
+                 Services
+                    │
+                    ▼
+              Repositories
+                    │
+                    ▼
+              MongoDB Atlas
 ```
 
 ---
@@ -93,14 +98,21 @@ journal-application
 │
 ├── src
 │   ├── main
-│   │   ├── controller
-│   │   ├── service
-│   │   ├── repository
-│   │   ├── entity
-│   │   ├── config
-│   │   ├── filter
-│   │   ├── scheduler
-│   │   └── apiResponse
+│   │   ├── java
+│   │   │   ├── controller
+│   │   │   ├── service
+│   │   │   ├── repository
+│   │   │   ├── entity
+│   │   │   ├── config
+│   │   │   ├── filter
+│   │   │   ├── scheduler
+│   │   │   ├── cache
+│   │   │   ├── constants
+│   │   │   ├── enums
+│   │   │   ├── apiResponse
+│   │   │   └── utils
+│   │   │
+│   │   └── resources
 │   │
 │   └── test
 │
@@ -113,73 +125,73 @@ journal-application
 
 # 🔌 REST API Overview
 
-| Method | Description       | Access        |
-| ------ | ----------------- | ------------- |
-| POST   | Register User     | Public        |
-| GET    | Login             | Authenticated |
-| POST   | Create Journal    | User          |
-| GET    | View Journals     | User          |
-| PUT    | Update Journal    | User          |
-| DELETE | Delete Journal    | User          |
-| GET    | View All Users    | Admin         |
-| DELETE | Delete User       | Admin         |
-| GET    | View All Journals | Admin         |
+| Method | Functionality          | Access        |
+| ------ | ---------------------- | ------------- |
+| POST   | Register User          | Public        |
+| POST   | Login User             | Public        |
+| GET    | View Personal Journals | User          |
+| POST   | Create Journal         | User          |
+| PUT    | Update Journal         | User          |
+| DELETE | Delete Journal         | User          |
+| GET    | View All Users         | Admin         |
+| DELETE | Delete User            | Admin         |
+| GET    | View All Journals      | Admin         |
+| GET    | Weather Information    | Authenticated |
 
-> **Note:** Endpoint paths may vary depending on your controller mappings.
+> **Note:** Endpoint URLs may differ depending on your controller mappings.
 
 ---
 
 # ⚙️ Installation
 
-Clone the repository:
+## Clone the Repository
 
 ```bash
 git clone https://github.com/MOKSHITH096/journal-application.git
 ```
 
-Navigate to the project:
+## Navigate to the Project
 
 ```bash
 cd journal-application
 ```
 
-Build the project:
+## Configure Environment Variables
+
+Configure the following environment variables before running the project:
+
+```text
+MONGODB_URI
+REDIS_URL
+MAIL_USERNAME
+MAIL_PASSWORD
+WEATHER_API_KEY
+JWT_SECRET
+```
+
+## Build the Project
 
 ```bash
 mvn clean install
 ```
 
-Run the application:
+## Run the Application
 
 ```bash
 mvn spring-boot:run
 ```
 
-The application starts on:
+The application will start at:
 
-```
+```text
 http://localhost:8081
 ```
 
 ---
 
-# 🔐 Configuration
-
-The project uses environment variables for sensitive credentials.
-
-Required variables:
-
-* `MONGODB_URI`
-* `REDIS_URL`
-* `MAIL_USERNAME`
-* `MAIL_PASSWORD`
-* `WEATHER_API_KEY`
-
----
-
 # 🧪 Testing
 
-Run the test suite:
+Run all unit tests using:
 
 ```bash
 mvn test
@@ -189,33 +201,39 @@ mvn test
 
 # 📸 API Screenshots
 
-Create a `screenshots/` folder and add images for:
+Add screenshots for the following APIs:
 
 * User Registration
 * User Login
+* JWT Authentication
 * Create Journal
 * View Journals
 * Update Journal
 * Delete Journal
-* Admin APIs
 * Weather API
+* Admin APIs
 
 ---
 
 # 🚀 Future Enhancements
 
-* JWT Authentication
-* Swagger/OpenAPI Documentation
-* Docker Support
+* Swagger / OpenAPI Documentation
+* Docker Containerization
 * Global Exception Handling
 * Request Validation
 * Pagination & Sorting
 * CI/CD Pipeline
+* Refresh Token Support
+* API Rate Limiting
 
 ---
 
-## 👨‍💻 Author
+# 👨‍💻 Author
 
 **Mokshith**
 
-If you found this project useful, consider giving it a ⭐ on GitHub.
+Backend Developer | Java | Spring Boot | Spring Security | MongoDB | REST APIs
+
+---
+
+⭐ **If you found this project useful, consider giving it a star on GitHub!**
