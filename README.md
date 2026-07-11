@@ -209,47 +209,21 @@ mvn test
 
 # 📸 API Screenshots
 
-# 📸 API Screenshots
+| User Registration | User Login |
+|-------------------|------------|
+| <img src="screenshots/register.png" width="450"/> | <img src="screenshots/login.png" width="450"/> |
 
-## User Registration
+| Create Journal | View Journals |
+|----------------|---------------|
+| <img src="screenshots/create-journal.png" width="450"/> | <img src="screenshots/view-journals.png" width="450"/> |
 
-![User Registration](screenshots/register.png)
+| Update Journal | Delete Journal |
+|----------------|----------------|
+| <img src="screenshots/update-journal.png" width="450"/> | <img src="screenshots/delete-journal.png" width="450"/> |
 
----
-
-## User Login
-
-![User Login](screenshots/login.png)
-
----
-
-## Create Journal
-
-![Create Journal](screenshots/create-journal.png)
-
----
-
-## View Journals
-
-![View Journals](screenshots/view-journals.png)
-
----
-
-## Update Journal
-
-![Update Journal](screenshots/update-journal.png)
-
----
-
-## Delete Journal
-
-![Delete Journal](screenshots/delete-journal.png)
-
----
-
-## Weather API
-
-![Weather API](screenshots/weather-api.png)
+| Weather API |
+|-------------|
+| <img src="screenshots/weather-api.png" width="900"/> |
 
 # 🚀 Future Enhancements
 
