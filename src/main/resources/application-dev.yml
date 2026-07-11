@@ -1,29 +1,28 @@
 spring:
   redis:
-    url: redis://default:OldmPbhqcKUHmWittC1LUm15nmWyzlue@tulip-pebbled-distance-65330.db.redis.io:10871
+    url: ${REDIS_URL}
+
   data:
     mongodb:
-      uri: mongodb+srv://mokshith123903_db_user:Mokshith%407193@cluster0.hj5ebwa.mongodb.net/?appName=Cluster0
+      uri: ${MONGODB_URI}
       database: journaldb
       auto-index-creation: true
+
   mail:
     host: smtp.gmail.com
     port: 587
-    username: mokshith123903@gmail.com
-    password: bvrd dxfa spax dbjo
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
     properties:
       mail:
         smtp:
           auth: true
           starttls:
             enable: true
-            url:
 
 server:
   port: 8081
 
 weather:
   api:
-    key: 2f6113300810e79e624bdd5db400b89a
-
-weather_api_key: 2f6113300810e79e624bdd5db400b89a;
+    key: ${WEATHER_API_KEY}
