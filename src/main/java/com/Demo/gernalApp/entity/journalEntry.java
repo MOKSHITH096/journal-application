@@ -1,5 +1,6 @@
 package com.Demo.gernalApp.entity;
 
+import com.Demo.gernalApp.enums.Sentiment;
 import lombok.*;
 import org.bson.types.ObjectId;
 import org.springframework.data.annotation.Id;
@@ -24,4 +25,6 @@ public class journalEntry {
     private String title;
 
     private LocalDateTime date;
+
+    private Sentiment sentiment;
 }

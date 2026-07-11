@@ -1,8 +1,10 @@
 package com.Demo.gernalApp.Controller;
 
+import com.Demo.gernalApp.apiResponse.weatherResponse;
 import com.Demo.gernalApp.entity.User;
 import com.Demo.gernalApp.repository.userRepository;
 import com.Demo.gernalApp.service.userService;
+import com.Demo.gernalApp.service.weatherService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -22,6 +24,9 @@ public class UserController {
     @Autowired
     private userRepository userRepository;
 
+    @Autowired
+    private weatherService weatherService;
+
     @PutMapping
     public ResponseEntity<?> updateUser(@RequestBody User user){
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
@@ -38,5 +43,16 @@ public class UserController {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         userRepository.deleteByUserName(authentication.getName());
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+    }
+
+    @GetMapping
+    public ResponseEntity<?> getUserName(){
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        weatherResponse weatherResponse = weatherService.getWeather("Mumbai");
+        String greeting = "";
+        if(weatherResponse != null){
+            greeting = " Today's weather looks like " + weatherResponse.getCurrent().getFeelslike() + "°C";
+        }
+        return new ResponseEntity<>("Hi " + authentication.getName() + greeting,HttpStatus.OK);
     }
 }

@@ -24,6 +24,9 @@ public class User {
     @NonNull  /*annotations of lombok*/
     private String userName;
 
+    private String EMail;
+    private boolean sentimentAnalysis;
+
     @NonNull
     private String password;
 
