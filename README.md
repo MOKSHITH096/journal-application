@@ -1,5 +1,13 @@
 # 📖 Journal Application
 
+![Java](https://img.shields.io/badge/Java-17-orange)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-2.7.18-brightgreen)
+![Spring Security](https://img.shields.io/badge/Spring_Security-JWT-success)
+![MongoDB](https://img.shields.io/badge/Database-MongoDB-green)
+![Redis](https://img.shields.io/badge/Cache-Redis-red)
+![Maven](https://img.shields.io/badge/Build-Maven-blue)
+![JUnit](https://img.shields.io/badge/Test-JUnit5-yellow)
+
 A secure **RESTful Journal Management API** built using **Spring Boot** and **MongoDB Atlas**. The application implements **JWT Authentication**, **Spring Security**, and **Role-Based Access Control (RBAC)** to provide secure access to journal management features. It also integrates **Redis Caching**, **Weather API**, **Email Notifications**, and **Scheduled Tasks**, showcasing modern backend development practices.
 
 ---
