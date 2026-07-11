@@ -209,19 +209,47 @@ mvn test
 
 # 📸 API Screenshots
 
-Add screenshots for the following APIs:
+# 📸 API Screenshots
 
-* User Registration
-* User Login
-* JWT Authentication
-* Create Journal
-* View Journals
-* Update Journal
-* Delete Journal
-* Weather API
-* Admin APIs
+## User Registration
+
+![User Registration](screenshots/register.png)
 
 ---
+
+## User Login
+
+![User Login](screenshots/login.png)
+
+---
+
+## Create Journal
+
+![Create Journal](screenshots/create-journal.png)
+
+---
+
+## View Journals
+
+![View Journals](screenshots/view-journals.png)
+
+---
+
+## Update Journal
+
+![Update Journal](screenshots/update-journal.png)
+
+---
+
+## Delete Journal
+
+![Delete Journal](screenshots/delete-journal.png)
+
+---
+
+## Weather API
+
+![Weather API](screenshots/weather-api.png)
 
 # 🚀 Future Enhancements
 
